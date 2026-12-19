@@ -56,19 +56,71 @@
 /* Cinematic slow Ken Burns motion for local cleanroom visual */
 @keyframes slowPanZoom {
   0% {
-    transform: scale(1.02) translate3d(0, 0, 0);
+    transform: scale(1.03) translate3d(0, 0, 0);
   }
   50% {
-    transform: scale(1.08) translate3d(-1.2%, -0.8%, 0);
+    transform: scale(1.1) translate3d(-1.5%, -1%, 0);
   }
   100% {
-    transform: scale(1.02) translate3d(0, 0, 0);
+    transform: scale(1.03) translate3d(0, 0, 0);
   }
 }
 
 .animate-hero-cinema {
-  animation: slowPanZoom 28s ease-in-out infinite;
+  animation: slowPanZoom 24s ease-in-out infinite;
   will-change: transform;
+}
+
+/* Subtle live cleanroom laminar airflow trace */
+@keyframes airflowDrift {
+  0% {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.45;
+  }
+  85% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+
+.animate-airflow {
+  animation: airflowDrift 9s linear infinite;
+  will-change: transform, opacity;
+}
+
+.animate-airflow-slow {
+  animation: airflowDrift 14s linear infinite;
+  animation-delay: -4s;
+  will-change: transform, opacity;
+}
+
+@keyframes pulseRing {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.75;
+  }
+  70% {
+    transform: scale(1.85);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.85);
+    opacity: 0;
+  }
+}
+
+.animate-live-ring {
+  animation: pulseRing 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
 }
 
 @keyframes loadingBar {

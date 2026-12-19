@@ -50,7 +50,7 @@ export const MarketingLayout: React.FC<MarketingLayoutProps> = ({
             : 'bg-[#F7F7F2]/95 backdrop-blur-sm border-b border-[#E4E8E1]'
         }`}
       >
-        <div className="max-w-[1280px] mx-auto px-5 sm:px-8 h-[68px] flex items-center justify-between gap-6">
+        <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 h-[68px] flex items-center justify-between gap-6">
           <Link to="/" aria-label="Veridian home" className="shrink-0">
             <VeridianLogo variant={overDarkHero ? 'light' : 'dark'} size="md" />
           </Link>

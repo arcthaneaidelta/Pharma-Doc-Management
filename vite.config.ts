@@ -10,6 +10,7 @@ export default defineConfig({
         manualChunks: {
           vendor: ['react', 'react-dom', 'react-router-dom', 'zustand'],
           icons: ['lucide-react'],
+          charts: ['recharts'],
           docx: ['docx', 'diff'],
         },
       },
