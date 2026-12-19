@@ -1,21 +1,4 @@
-# Dependencies
-node_modules/
-
-# Build output
-dist/
-dist-ssr/
-
-# Logs
-*.log
-npm-debug.log*
-
-# Editor & OS
-.vscode/
-.idea/
+node_modules
+dist
 .DS_Store
-Thumbs.db
-
-# Local env
-.env
-.env.local
-.env.*.local
+*.local

@@ -1,132 +1,225 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ivory: #F7F5EF;
-  --color-limestone: #EEEAE0;
-  --color-olive: #354438;
-  --color-forest: #202E28;
-  --color-sage: #9AA58F;
-  --color-sandstone: #C8B99F;
-  --color-bronze: #A88B65;
-  --color-pure: #FFFFFF;
-  --color-muted: #85877F;
-  --color-stone-border: #E5E1D8;
+  --color-forest: #193D35;
+  --color-evergreen: #244A40;
+  --color-sage: #A8B9A8;
+  --color-pale-sage: #E8EEE7;
+  --color-ivory: #F7F7F2;
+  --color-white: #FFFFFF;
+  --color-ink: #252D2A;
+  --color-slate: #69736E;
+  --color-border: #E4E8E1;
+  --color-brass: #B39A6A;
 
-  --font-serif: "DM Serif Display", "Cormorant Garamond", Georgia, serif;
-  --font-editorial: "Cormorant Garamond", Georgia, serif;
+  --color-status-approved: #42785B;
+  --color-status-pending: #B18A43;
+  --color-status-rejected: #A95752;
+  --color-status-draft: #718078;
+  --color-status-review: #66869B;
+  --color-status-expired: #A95752;
+
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-quran: "Amiri Quran", "Noto Naskh Arabic", serif;
-  --font-arabic: "Noto Naskh Arabic", "Amiri Quran", serif;
+  --font-display: "Manrope", "Inter", -apple-system, sans-serif;
+  --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
 }
 
-:root {
-  --bg-primary: #F7F5EF;
-  --bg-secondary: #EEEAE0;
-  --bg-card: #FFFFFF;
-  --text-primary: #202E28;
-  --text-secondary: #85877F;
-  --accent-primary: #354438;
-  --accent-sage: #9AA58F;
-  --accent-sandstone: #C8B99F;
-  --accent-bronze: #A88B65;
-  --border-color: #E5E1D8;
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #F7F7F2;
+    color: #252D2A;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+
+  *:focus-visible {
+    outline: 2px solid #193D35;
+    outline-offset: 2px;
+  }
 }
 
-.dark {
-  --bg-primary: #17201C;
-  --bg-secondary: #1E2924;
-  --bg-card: #222F29;
-  --text-primary: #F2EFE9;
-  --text-secondary: #A6ACA5;
-  --accent-primary: #9AA58F;
-  --accent-sage: #9AA58F;
-  --accent-sandstone: #C8B99F;
-  --accent-bronze: #C4A47A;
-  --border-color: #2E3D36;
+/* Subtle architectural grid texture for loading & hero overlays */
+.veridian-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(25, 61, 53, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(25, 61, 53, 0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
 }
 
-html {
-  scroll-behavior: smooth;
-  font-family: var(--font-sans);
-  background-color: var(--bg-primary);
-  color: var(--text-primary);
+/* Cinematic slow Ken Burns motion for local cleanroom visual */
+@keyframes slowPanZoom {
+  0% {
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.08) translate3d(-1.2%, -0.8%, 0);
+  }
+  100% {
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
 }
 
-body {
-  background-color: var(--bg-primary);
-  color: var(--text-primary);
-  overflow-x: hidden;
+.animate-hero-cinema {
+  animation: slowPanZoom 28s ease-in-out infinite;
+  will-change: transform;
 }
 
-.font-serif-display {
-  font-family: var(--font-serif);
+@keyframes loadingBar {
+  0% {
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+  100% {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
 }
 
-.font-editorial {
-  font-family: var(--font-editorial);
+.animate-loading-bar {
+  animation: loadingBar 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-.font-quran {
-  font-family: var(--font-quran);
-  direction: rtl;
-  unicode-bidi: isolate;
-  line-height: 2.35;
-  letter-spacing: 0;
-  font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+@keyframes fadeInSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-.font-arabic {
-  font-family: var(--font-arabic);
-  direction: rtl;
-  unicode-bidi: isolate;
-  line-height: 2;
+.animate-enter {
+  animation: fadeInSlideUp 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-.tabular-nums {
-  font-variant-numeric: tabular-nums;
+@keyframes drawStroke {
+  from {
+    stroke-dashoffset: 140;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
 }
 
-/* Subtle architectural geometric texture */
-.bg-arch-pattern {
-  background-image: radial-gradient(circle at 1px 1px, rgba(53, 68, 56, 0.06) 1px, transparent 0);
-  background-size: 28px 28px;
+.animate-logo-stroke {
+  stroke-dasharray: 140;
+  stroke-dashoffset: 140;
+  animation: drawStroke 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-.dark .bg-arch-pattern {
-  background-image: radial-gradient(circle at 1px 1px, rgba(200, 185, 159, 0.06) 1px, transparent 0);
-}
-
-/* Custom subtle scrollbars */
+/* Custom thin scrollbars */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 7px;
+  height: 7px;
 }
 
 ::-webkit-scrollbar-track {
-  background: transparent;
+  background: #F7F7F2;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(133, 135, 127, 0.3);
-  border-radius: 9999px;
+  background: #D0D9CF;
+  border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(53, 68, 56, 0.45);
+  background: #A8B9A8;
 }
 
+/* Rich text editor document styling */
+.doc-page-editor {
+  font-family: "Inter", "Calibri", sans-serif;
+  color: #252D2A;
+  line-height: 1.65;
+  font-size: 14px;
+}
+
+.doc-page-editor h1 {
+  font-family: "Manrope", sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: #193D35;
+  margin-top: 1.25em;
+  margin-bottom: 0.5em;
+  border-bottom: 1px solid #E4E8E1;
+  padding-bottom: 0.35em;
+}
+
+.doc-page-editor h2 {
+  font-family: "Manrope", sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  color: #193D35;
+  margin-top: 1.15em;
+  margin-bottom: 0.45em;
+}
+
+.doc-page-editor h3 {
+  font-size: 14px;
+  font-weight: 600;
+  color: #244A40;
+  margin-top: 1em;
+  margin-bottom: 0.35em;
+}
+
+.doc-page-editor p {
+  margin-bottom: 0.75em;
+}
+
+.doc-page-editor ul {
+  list-style-type: disc;
+  padding-left: 1.5em;
+  margin-bottom: 0.75em;
+}
+
+.doc-page-editor ol {
+  list-style-type: decimal;
+  padding-left: 1.5em;
+  margin-bottom: 0.75em;
+}
+
+.doc-page-editor table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1em 0;
+  font-size: 13px;
+}
+
+.doc-page-editor th,
+.doc-page-editor td {
+  border: 1px solid #D5DDD4;
+  padding: 8px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.doc-page-editor th {
+  background-color: #E8EEE7;
+  color: #193D35;
+  font-weight: 600;
+}
+
+/* Reduced motion compliance */
 @media (prefers-reduced-motion: reduce) {
+  .animate-hero-cinema,
+  .animate-loading-bar,
+  .animate-enter,
+  .animate-logo-stroke {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+    stroke-dashoffset: 0 !important;
+  }
   html {
     scroll-behavior: auto;
   }
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
-}
-
-/* Safe area padding for mobile bottom nav */
-.pb-safe {
-  padding-bottom: env(safe-area-inset-bottom, 0px);
 }
