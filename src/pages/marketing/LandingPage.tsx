@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   ArrowRight,
@@ -16,6 +16,8 @@ import {
   Check,
   Activity,
   Radio,
+  Pause,
+  Play,
 } from 'lucide-react';
 import {
   Area,
@@ -124,6 +126,8 @@ export const LandingPage: React.FC = () => {
   const navigate = useNavigate();
 
   // Live hero state
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [videoPlaying, setVideoPlaying] = useState(true);
   const [liveTime, setLiveTime] = useState(() => formatLiveUtc(new Date()));
   const [heroTab, setHeroTab] = useState<'parallel' | 'audit' | 'diff'>('parallel');
   const [heroParallax, setHeroParallax] = useState({ x: 0, y: 0 });
@@ -148,11 +152,41 @@ export const LandingPage: React.FC = () => {
       () => setPulseCursor((c) => (c + 1) % LIVE_PULSE_EVENTS.length),
       3600
     );
+
+    const video = videoRef.current;
+    if (video) {
+      video.muted = true;
+      const prefersReduced =
+        typeof window !== 'undefined' &&
+        window.matchMedia &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (prefersReduced) {
+        video.pause();
+        setVideoPlaying(false);
+      } else {
+        video.play().catch(() => {
+          setVideoPlaying(false);
+        });
+      }
+    }
+
     return () => {
       window.clearInterval(clock);
       window.clearInterval(pulse);
     };
   }, []);
+
+  const toggleVideoPlayback = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (video.paused) {
+      video.muted = true;
+      video.play().then(() => setVideoPlaying(true)).catch(() => {});
+    } else {
+      video.pause();
+      setVideoPlaying(false);
+    }
+  };
 
   const heroSignedCount = heroReviewers.filter((r) => r.signed).length;
   const heroAllSigned = heroSignedCount === heroReviewers.length;
@@ -230,27 +264,35 @@ export const LandingPage: React.FC = () => {
         }}
         className="relative min-h-[100svh] w-full flex flex-col justify-between overflow-hidden bg-[#0E241F] pt-[68px]"
       >
-        {/* Full-bleed live cinematic cleanroom layer + pointer parallax + airflow traces */}
+        {/* Full-bleed locally hosted MP4 pharmaceutical cleanroom video + editorial forest color grade */}
         <div className="absolute inset-0 overflow-hidden" aria-hidden="true">
           <div
             className="w-full h-full transition-transform duration-500 ease-out"
             style={{
-              transform: `translate3d(${-heroParallax.x}px, ${-heroParallax.y}px, 0) scale(1.04)`,
+              transform: `translate3d(${-heroParallax.x * 0.6}px, ${-heroParallax.y * 0.6}px, 0) scale(1.04)`,
             }}
           >
-            <img
-              src="/images/hero-cleanroom.jpg"
-              alt=""
-              className="w-full h-full object-cover object-center animate-hero-cinema opacity-65"
-            />
+            <video
+              ref={videoRef}
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="auto"
+              poster="/images/hero-cleanroom.jpg"
+              className="w-full h-full object-cover object-center [filter:saturate(0.38)_sepia(0.24)_contrast(1.08)_brightness(0.82)]"
+            >
+              <source src="/videos/hero-cleanroom.mp4" type="video/mp4" />
+            </video>
           </div>
-          {/* Architectural deep evergreen color grading */}
-          <div className="absolute inset-0 bg-gradient-to-r from-[#0B1E1A]/92 via-[#13322B]/78 to-[#193D35]/52" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0B1E1A]/90 via-transparent to-[#0B1E1A]/45" />
+          {/* Forest-green color harmonization layer so cool lab light blends into VERIDIAN palette */}
+          <div className="absolute inset-0 bg-[#193D35]/55 mix-blend-color" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#0A1D18]/90 via-[#13322B]/72 to-[#193D35]/42" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0A1D18]/88 via-transparent to-[#0A1D18]/45" />
 
           {/* Subtle live laminar airflow horizontal optical lines */}
-          <div className="absolute top-[28%] left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#A8B9A8]/35 to-transparent animate-airflow" />
-          <div className="absolute top-[62%] left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#B39A6A]/30 to-transparent animate-airflow-slow" />
+          <div className="absolute top-[28%] left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#A8B9A8]/30 to-transparent animate-airflow" />
+          <div className="absolute top-[62%] left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#B39A6A]/25 to-transparent animate-airflow-slow" />
         </div>
 
         {/* Main Full-Screen Hero Content */}
@@ -525,13 +567,24 @@ export const LandingPage: React.FC = () => {
                 </span>
               ))}
             </div>
-            <a
-              href="#parallel-demo"
-              className="inline-flex items-center gap-1.5 text-xs font-medium text-[#A8B9A8] hover:text-white transition-colors"
-            >
-              <span>Interactive Walkthrough</span>
-              <ArrowDown className="w-3.5 h-3.5" />
-            </a>
+            <div className="flex items-center gap-4">
+              <button
+                type="button"
+                onClick={toggleVideoPlayback}
+                aria-label={videoPlaying ? 'Pause background video' : 'Play background video'}
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/15 border border-white/15 text-[11px] font-medium text-[#E8EEE7] transition-colors cursor-pointer"
+              >
+                {videoPlaying ? <Pause className="w-3 h-3" /> : <Play className="w-3 h-3" />}
+                <span>{videoPlaying ? 'Pause Reel' : 'Play Reel'}</span>
+              </button>
+              <a
+                href="#parallel-demo"
+                className="inline-flex items-center gap-1.5 text-xs font-medium text-[#A8B9A8] hover:text-white transition-colors"
+              >
+                <span>Interactive Walkthrough</span>
+                <ArrowDown className="w-3.5 h-3.5" />
+              </a>
+            </div>
           </div>
         </div>
       </section>
